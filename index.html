@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Месье букет</title>
+  <title>Месье букет — Персональный цветочный консьерж</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito+Sans:ital,opsz,wght@0,6..12,600;1,6..12,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
@@ -15,169 +15,159 @@
     }
 
     body {
-      font-family: 'Nunito Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: radial-gradient(circle at top, #ffffff 0%, #f2f2f2 100%);
-      color: #1f1f1f;
-      min-height: 100vh;
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f4f4f5;
+      color: #1f2328;
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      padding: 36px 20px 48px;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 16px 14px 24px;
     }
 
     .container {
       width: 100%;
-      max-width: 420px;
-      text-align: center;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
-    /* Блок логотипа вверху по центру */
-    .logo-wrap {
+    /* Карточка с фоновым изображением logo.jpg и текстом поверх */
+    .hero-card {
+      position: relative;
       width: 100%;
-      margin: 0 auto 22px;
       border-radius: 20px;
       overflow: hidden;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
-      background: #ffffff;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+      background-color: #ffffff;
+      margin-bottom: 16px;
     }
 
-    .logo-wrap img {
+    .hero-card img {
       display: block;
       width: 100%;
       height: auto;
     }
 
-    /* Заголовок шрифтом Great Vibes строго в одну строку */
-    .tagline {
-      font-family: 'Great Vibes', cursive;
-      font-size: clamp(21px, 6.2vw, 28px);
-      font-weight: 400;
-      line-height: 1.2;
-      white-space: nowrap;
-      color: #1a1a1a;
-      margin-bottom: 18px;
+    /* Полупрозрачная подложка внизу картинки для идеальной читаемости текста */
+    .hero-overlay {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 48px 20px 24px;
+      background: linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.78) 28%,
+        rgba(255, 255, 255, 0.94) 100%
+      );
+      text-align: center;
     }
 
-    /* Список услуг шрифтом Nunito Sans курсивом с точкой по центру */
+    .script-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 31px;
+      line-height: 1.15;
+      color: #111111;
+      margin-bottom: 12px;
+      font-weight: 400;
+    }
+
     .features {
       list-style: none;
-      text-align: center;
-      max-width: 380px;
-      margin: 0 auto 28px;
-      font-family: 'Nunito Sans', sans-serif;
-      font-style: italic;
-      font-size: 15px;
-      line-height: 1.55;
-      color: #444444;
-    }
-
-    .features li {
-      margin-bottom: 10px;
-    }
-
-    .features li:last-child {
-      margin-bottom: 0;
-    }
-
-    .features li::before {
-      content: "• ";
-      font-style: normal;
-      color: #1a1a1a;
-    }
-
-    .buttons {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #222222;
+      font-weight: 500;
+    }
+
+    /* Кнопки мессенджеров */
+    .buttons {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
     }
 
     .btn {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
+      gap: 10px;
       width: 100%;
-      padding: 16px 22px;
+      padding: 15px 20px;
       border-radius: 14px;
       text-decoration: none;
       color: #ffffff;
-      font-family: 'Nunito Sans', sans-serif;
-      font-style: normal;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 600;
-      opacity: 0.5;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+      letter-spacing: 0.2px;
       transition: transform 0.15s ease, opacity 0.15s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      opacity: 0.75;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
     }
 
     .btn:active {
       transform: scale(0.98);
-    }
-
-    .btn svg {
-      width: 24px;
-      height: 24px;
-      flex-shrink: 0;
-      fill: currentColor;
+      opacity: 0.92;
     }
 
     .btn-tg {
-      background-color: #24A1DE;
+      background-color: #8ccae8;
     }
 
     .btn-vk {
-      background-color: #0077FF;
+      background-color: #82a7f5;
+    }
+
+    .btn svg {
+      width: 21px;
+      height: 21px;
+      flex-shrink: 0;
     }
 
     .footer {
-      margin-top: 36px;
+      margin-top: 18px;
       font-size: 12px;
-      color: #999999;
+      color: #8c959f;
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <!-- Логотип -->
-    <div class="logo-wrap">
-      <img src="logo.jpg" alt="Месье букет — цветочные композиции на заказ">
+  <div class="container">
+    <div class="hero-card">
+      <img src="logo.jpg" alt="Месье букет — освободите время для великих дел">
+      <div class="hero-overlay">
+        <h1 class="script-title">Персональный цветочный консьерж</h1>
+        <ul class="features">
+          <li>• Эстетичное оформление ресепшенов и пространств.</li>
+          <li>• Авторские композиции с торжественной подачей курьером в смокинге.</li>
+        </ul>
+      </div>
     </div>
 
-    <!-- Надпись шрифтом Great Vibes в одну строку -->
-    <h1 class="tagline">Персональный цветочный консьерж</h1>
-
-    <!-- Список шрифтом Nunito Sans курсивом -->
-    <ul class="features">
-      <li>Эстетичное оформление ресепшенов и пространств.</li>
-      <li>Авторские композиции с торжественной подачей курьером в смокинге.</li>
-    </ul>
-
-    <!-- Кнопки перехода в ботов -->
     <div class="buttons">
-      <!-- ЗАМЕНИТЕ ССЫЛКУ НИЖЕ НА ВАШЕГО БОТА В TELEGRAM -->
-      <a href="https://t.me/имя_вашего_бота" class="btn btn-tg">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+      <a class="btn btn-tg" href="https://t.me/mesyebuket_bot?start=s=4123637" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="12" fill="#ffffff"/>
+          <path d="M17.2 7.5L15.1 17.3C14.95 17.98 14.53 18.15 13.95 17.83L10.8 15.51L9.28 16.97C9.11 17.14 8.97 17.28 8.64 17.28L8.87 14.07L14.71 8.8C14.96 8.57 14.65 8.45 14.32 8.67L7.1 13.21L3.99 12.24C3.31 12.03 3.3 11.56 4.13 11.24L16.29 6.55C16.85 6.35 17.35 6.68 17.2 7.5Z" fill="#8ccae8"/>
         </svg>
-        <span>Открыть в Telegram</span>
+        Открыть в Telegram
       </a>
 
-      <!-- ЗАМЕНИТЕ ССЫЛКУ НИЖЕ НА ВАШЕ СООБЩЕСТВО/БОТА В ВК -->
-      <a href="https://vk.me/имя_вашего_сообщества" class="btn btn-vk">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M15.07 2H8.93C3.33 2 2 3.33 2 8.93v6.14C2 20.67 3.33 22 8.93 22h6.14c5.6 0 6.93-1.33 6.93-6.93V8.93C22 3.33 20.67 2 15.07 2zm3.08 14.27h-1.46c-.55 0-.72-.44-1.71-1.44-.86-.83-1.24-.94-1.46-.94-.3 0-.38.08-.38.49v1.31c0 .36-.11.58-1.05.58-1.55 0-3.27-.94-4.48-2.69-1.82-2.56-2.32-4.49-2.32-4.88 0-.21.08-.41.49-.41h1.46c.37 0 .51.17.65.56.71 2.06 1.91 3.86 2.4 3.86.18 0 .27-.08.27-.55v-2.14c-.06-.99-.58-1.08-.58-1.43 0-.17.14-.34.37-.34h2.29c.31 0 .42.16.42.53v2.89c0 .31.14.42.23.42.18 0 .34-.11.68-.45 1.05-1.18 1.8-2.99 1.8-2.99.1-.21.27-.41.64-.41h1.46c.44 0 .53.22.44.53-.18.84-1.95 3.34-1.95 3.34-.15.25-.21.36 0 .64.15.21.66.65 1 1.04.62.71 1.1 1.3 1.23 1.71.13.41-.07.62-.48.62z"/>
+      <a class="btn btn-vk" href="https://vk.ru/app5898182_-237135159#s=4104038" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none">
+          <rect x="2" y="2" width="20" height="20" rx="5" fill="#ffffff"/>
+          <path d="M12.77 16.2C8.67 16.2 6.33 13.39 6.23 8.7H8.29C8.36 12.14 9.88 13.6 11.08 13.9V8.7H13.02V11.67C14.21 11.54 15.46 10.19 15.88 8.7H17.82C17.5 10.53 16.15 11.88 15.19 12.44C16.15 12.89 17.69 14.07 18.27 16.2H16.14C15.68 14.78 14.54 13.68 13.02 13.53V16.2H12.77Z" fill="#82a7f5"/>
         </svg>
-        <span>Открыть во ВКонтакте</span>
+        Открыть во ВКонтакте
       </a>
     </div>
 
     <div class="footer">Месье букет</div>
-  </main>
+  </div>
 </body>
 </html>
