@@ -21,7 +21,7 @@
       display: flex;
       justify-content: center;
       min-height: 100vh;
-      padding: 16px 14px 24px;
+      padding: 16px 14px 20px;
     }
 
     .container {
@@ -32,15 +32,14 @@
       align-items: center;
     }
 
-    /* Карточка с фоновым изображением logo.jpg и текстом поверх */
+    /* Единая карточка с фоновым изображением logo.jpg */
     .hero-card {
       position: relative;
       width: 100%;
-      border-radius: 20px;
+      border-radius: 22px;
       overflow: hidden;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
       background-color: #ffffff;
-      margin-bottom: 16px;
     }
 
     .hero-card img {
@@ -49,19 +48,17 @@
       height: auto;
     }
 
-    /* Полупрозрачная подложка внизу картинки для идеальной читаемости текста */
-    .hero-overlay {
+    /* Текст чуть выше центра (сразу под логотипом) */
+    .text-block {
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      padding: 48px 20px 24px;
-      background: linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0) 0%,
-        rgba(255, 255, 255, 0.78) 28%,
-        rgba(255, 255, 255, 0.94) 100%
-      );
+      top: 29%;
+      left: 16px;
+      right: 16px;
+      padding: 14px 14px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.65);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       text-align: center;
     }
 
@@ -70,7 +67,7 @@
       font-size: 31px;
       line-height: 1.15;
       color: #111111;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       font-weight: 400;
     }
 
@@ -78,19 +75,22 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 9px;
       font-size: 13.5px;
-      line-height: 1.45;
-      color: #222222;
+      line-height: 1.42;
+      color: #1a1a1a;
       font-weight: 500;
     }
 
-    /* Кнопки мессенджеров */
-    .buttons {
-      width: 100%;
+    /* Кнопки внизу поверх самой картинки */
+    .buttons-overlay {
+      position: absolute;
+      bottom: 20px;
+      left: 18px;
+      right: 18px;
       display: flex;
       flex-direction: column;
-      gap: 11px;
+      gap: 10px;
     }
 
     .btn {
@@ -99,7 +99,7 @@
       justify-content: center;
       gap: 10px;
       width: 100%;
-      padding: 15px 20px;
+      padding: 14px 18px;
       border-radius: 14px;
       text-decoration: none;
       color: #ffffff;
@@ -107,7 +107,7 @@
       font-weight: 600;
       letter-spacing: 0.2px;
       transition: transform 0.15s ease, opacity 0.15s ease;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
     }
 
     .btn:active {
@@ -130,7 +130,7 @@
     }
 
     .footer {
-      margin-top: 18px;
+      margin-top: 14px;
       font-size: 12px;
       color: #8c959f;
     }
@@ -140,31 +140,32 @@
   <div class="container">
     <div class="hero-card">
       <img src="logo.jpg" alt="Месье букет — освободите время для великих дел">
-      <div class="hero-overlay">
+
+      <div class="text-block">
         <h1 class="script-title">Персональный цветочный консьерж</h1>
         <ul class="features">
           <li>• Эстетичное оформление ресепшенов и пространств.</li>
           <li>• Авторские композиции с торжественной подачей курьером в смокинге.</li>
         </ul>
       </div>
-    </div>
 
-    <div class="buttons">
-      <a class="btn btn-tg" href="https://t.me/mesyebuket_bot?start=s=4123637" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none">
-          <circle cx="12" cy="12" r="12" fill="#ffffff"/>
-          <path d="M17.2 7.5L15.1 17.3C14.95 17.98 14.53 18.15 13.95 17.83L10.8 15.51L9.28 16.97C9.11 17.14 8.97 17.28 8.64 17.28L8.87 14.07L14.71 8.8C14.96 8.57 14.65 8.45 14.32 8.67L7.1 13.21L3.99 12.24C3.31 12.03 3.3 11.56 4.13 11.24L16.29 6.55C16.85 6.35 17.35 6.68 17.2 7.5Z" fill="#8ccae8"/>
-        </svg>
-        Открыть в Telegram
-      </a>
+      <div class="buttons-overlay">
+        <a class="btn btn-tg" href="https://t.me/mesyebuket_bot?start=s=4123637" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="12" fill="#ffffff"/>
+            <path d="M17.2 7.5L15.1 17.3C14.95 17.98 14.53 18.15 13.95 17.83L10.8 15.51L9.28 16.97C9.11 17.14 8.97 17.28 8.64 17.28L8.87 14.07L14.71 8.8C14.96 8.57 14.65 8.45 14.32 8.67L7.1 13.21L3.99 12.24C3.31 12.03 3.3 11.56 4.13 11.24L16.29 6.55C16.85 6.35 17.35 6.68 17.2 7.5Z" fill="#8ccae8"/>
+          </svg>
+          Открыть в Telegram
+        </a>
 
-      <a class="btn btn-vk" href="https://vk.ru/app5898182_-237135159#s=4104038" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none">
-          <rect x="2" y="2" width="20" height="20" rx="5" fill="#ffffff"/>
-          <path d="M12.77 16.2C8.67 16.2 6.33 13.39 6.23 8.7H8.29C8.36 12.14 9.88 13.6 11.08 13.9V8.7H13.02V11.67C14.21 11.54 15.46 10.19 15.88 8.7H17.82C17.5 10.53 16.15 11.88 15.19 12.44C16.15 12.89 17.69 14.07 18.27 16.2H16.14C15.68 14.78 14.54 13.68 13.02 13.53V16.2H12.77Z" fill="#82a7f5"/>
-        </svg>
-        Открыть во ВКонтакте
-      </a>
+        <a class="btn btn-vk" href="https://vk.ru/app5898182_-237135159#s=4104038" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="20" height="20" rx="5" fill="#ffffff"/>
+            <path d="M12.77 16.2C8.67 16.2 6.33 13.39 6.23 8.7H8.29C8.36 12.14 9.88 13.6 11.08 13.9V8.7H13.02V11.67C14.21 11.54 15.46 10.19 15.88 8.7H17.82C17.5 10.53 16.15 11.88 15.19 12.44C16.15 12.89 17.69 14.07 18.27 16.2H16.14C15.68 14.78 14.54 13.68 13.02 13.53V16.2H12.77Z" fill="#82a7f5"/>
+          </svg>
+          Открыть во ВКонтакте
+        </a>
+      </div>
     </div>
 
     <div class="footer">Месье букет</div>
